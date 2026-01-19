@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Redirecting Developers Page...</title>
+    <script>
+      window.onload = function () {
+        var userAgent = navigator.userAgent || navigator.vendor || window.opera;
+        var url = "";
+
+        if (/iPad|iPhone|iPod/.test(userAgent) && !window.MSStream) {
+          url = "https://apps.apple.com/tr/developer/iyi-games/id1167649396";
+        } else if (/android/i.test(userAgent)) {
+          url = "https://play.google.com/store/apps/dev?id=4837187135747757745";
+        } else {
+          url = "https://www.iyistudios.com"; // Masaüstü veya tanımsız cihazlar için
+        }
+
+        window.location.replace(url);
+      };
+    </script>
+  </head>
+  <body>
+    <p>Redirecting Developers Page...</p>
+  </body>
+</html>
