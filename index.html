@@ -1,26 +1,44 @@
 <!DOCTYPE html>
 <html lang="tr">
-  <head>
-    <meta charset="UTF-8" />
-    <title>Redirecting Developers Page...</title>
-    <script>
-      window.onload = function () {
-        var userAgent = navigator.userAgent || navigator.vendor || window.opera;
-        var url = "";
+<head>
+  <meta charset="UTF-8" />
+  <title>Redirecting...</title>
+  <script>
+    window.onload = function () {
+      var ua = navigator.userAgent || navigator.vendor || window.opera;
 
-        if (/iPad|iPhone|iPod/.test(userAgent) && !window.MSStream) {
-          url = "https://apps.apple.com/tr/developer/iyi-games/id1167649396";
-        } else if (/android/i.test(userAgent)) {
-          url = "https://play.google.com/store/apps/dev?id=4837187135747757745";
-        } else {
-          url = "https://www.iyistudios.com"; // Masaüstü veya tanımsız cihazlar için
-        }
+      // iOS
+      if (/iPad|iPhone|iPod/.test(ua) && !window.MSStream) {
+        window.location.href =
+          "itms-apps://apps.apple.com/tr/developer/iyi-games/id1167649396";
 
-        window.location.replace(url);
-      };
-    </script>
-  </head>
-  <body>
-    <p>Redirecting Developers Page...</p>
-  </body>
+        // Fallback (Safari açarsa)
+        setTimeout(function () {
+          window.location.href =
+            "https://apps.apple.com/tr/developer/iyi-games/id1167649396";
+        }, 1500);
+      }
+
+      // Android
+      else if (/android/i.test(ua)) {
+        window.location.href =
+          "market://dev?id=4837187135747757745";
+
+        // Fallback
+        setTimeout(function () {
+          window.location.href =
+            "https://play.google.com/store/apps/dev?id=4837187135747757745";
+        }, 1500);
+      }
+
+      // Desktop
+      else {
+        window.location.href = "https://www.iyistudios.com";
+      }
+    };
+  </script>
+</head>
+<body>
+  <p>Redirecting...</p>
+</body>
 </html>
